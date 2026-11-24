@@ -58,7 +58,7 @@ function MultiDifficultyRing({ solved = 0, total = 1, easy = 0, medium = 0, hard
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(255, 255, 255, 0.08)"
+          stroke="var(--border-muted)"
           strokeWidth={strokeWidth}
         />
 
@@ -69,7 +69,7 @@ function MultiDifficultyRing({ solved = 0, total = 1, easy = 0, medium = 0, hard
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#00b8a3"
+            stroke="var(--easy)"
             strokeWidth={strokeWidth}
             strokeDasharray={`${easyLen} ${circumference}`}
             strokeDashoffset="0"
@@ -86,7 +86,7 @@ function MultiDifficultyRing({ solved = 0, total = 1, easy = 0, medium = 0, hard
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#ffa116"
+            stroke="var(--medium)"
             strokeWidth={strokeWidth}
             strokeDasharray={`${medLen} ${circumference}`}
             strokeDashoffset={-easyLen}
@@ -103,7 +103,7 @@ function MultiDifficultyRing({ solved = 0, total = 1, easy = 0, medium = 0, hard
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#ef4743"
+            stroke="var(--hard)"
             strokeWidth={strokeWidth}
             strokeDasharray={`${hardLen} ${circumference}`}
             strokeDashoffset={-(easyLen + medLen)}
@@ -211,7 +211,7 @@ export default function Dashboard() {
               <span className="dash-ui-badge-greeting">
                 <Sparkles size={12} /> {greeting}
               </span>
-              
+
             </div>
             <h1 className="dash-ui-title">{user?.name || 'Software Engineer'}</h1>
             <p className="dash-ui-desc">
@@ -322,7 +322,7 @@ export default function Dashboard() {
                   <ProgressBar
                     value={easy}
                     max={solved || 1}
-                    color="#00b8a3"
+                    color="var(--easy)"
                     showCount={false}
                     height={5}
                     animated
@@ -342,7 +342,7 @@ export default function Dashboard() {
                   <ProgressBar
                     value={medium}
                     max={solved || 1}
-                    color="#ffa116"
+                    color="var(--medium)"
                     showCount={false}
                     height={5}
                     animated
@@ -362,7 +362,7 @@ export default function Dashboard() {
                   <ProgressBar
                     value={hard}
                     max={solved || 1}
-                    color="#ef4743"
+                    color="var(--hard)"
                     showCount={false}
                     height={5}
                     animated
@@ -530,7 +530,7 @@ export default function Dashboard() {
             )}
           </div>
 
-         
+
         </div>
       </motion.div>
     </div>

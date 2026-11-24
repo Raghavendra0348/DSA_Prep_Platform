@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState, useCallback } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { pageTransition } from './lib/animations';
 import './App.css';
 import { AuthProvider } from './context/AuthContext';
@@ -102,22 +102,24 @@ function App() {
   useKeyboard('k', openPalette, { ctrlOrMeta: true });
 
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <ToastProvider>
-          <ScrollToTop />
-          {/* Skip to main content for keyboard/screen-reader users */}
-          <a className="skip-to-main" href="#main-content">Skip to main content</a>
-          <div className="app-layout">
-            <Navbar onOpenPalette={() => setPaletteOpen(true)} />
-            <AnimatedRoutes paletteOpen={paletteOpen} setPaletteOpen={setPaletteOpen} />
-            <Footer />
-            <BottomNav />
-            <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
-          </div>
-        </ToastProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <AuthProvider>
+          <ToastProvider>
+            <ScrollToTop />
+            {/* Skip to main content for keyboard/screen-reader users */}
+            <a className="skip-to-main" href="#main-content">Skip to main content</a>
+            <div className="app-layout">
+              <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+              <AnimatedRoutes paletteOpen={paletteOpen} setPaletteOpen={setPaletteOpen} />
+              <Footer />
+              <BottomNav />
+              <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
+            </div>
+          </ToastProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 

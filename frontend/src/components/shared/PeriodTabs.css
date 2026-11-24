@@ -40,8 +40,8 @@
   justify-content: center;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  background: rgba(27, 35, 29, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-secondary);
+  border: 1px solid rgba(36, 35, 33, 0.08);
   box-shadow: none;
   cursor: pointer;
   text-align: center;
@@ -50,8 +50,8 @@
 }
 
 .period-card:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(36, 35, 33, 0.04);
+  border-color: rgba(36, 35, 33, 0.16);
 }
 
 .period-card:active {
@@ -74,7 +74,7 @@
 }
 
 .period-card.active .period-card-header {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .period-card-icon {
@@ -91,7 +91,7 @@
 }
 
 .period-card.active .period-card-title {
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .period-card-sub {
@@ -115,7 +115,7 @@
   font-weight: 600;
   padding: 1px 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(36, 35, 33, 0.06);
   color: var(--text-secondary);
 }
 
@@ -137,9 +137,9 @@
   justify-content: center;
   width: 54px;
   border-radius: var(--radius-md);
-  background: rgba(27, 35, 29, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #c4cdc6;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(36, 35, 33, 0.08);
+  color: #625C54;
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
@@ -147,14 +147,14 @@
 }
 
 .period-filter-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: rgba(36, 35, 33, 0.06);
+  border-color: rgba(36, 35, 33, 0.16);
+  color: var(--text-primary);
 }
 
 .period-filter-btn.active {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.12);
   box-shadow: none;
 }
@@ -198,7 +198,7 @@
 
 
 
-/* Shared charcoal and green design system. */
+/* Shared ivory and vermilion design system. */
 
 .period-card { border-radius: var(--radius-sm); background: var(--bg-secondary); border-color: var(--border); }
 .period-card.active { background: var(--accent-dim); border-color: var(--accent); box-shadow: none; }

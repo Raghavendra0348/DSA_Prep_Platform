@@ -23,7 +23,7 @@
 .modal-panel {
   position: relative;
   background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(36, 35, 33, 0.1);
   border-radius: var(--radius-xl, var(--radius-md));
   box-shadow: var(--shadow-lg);
   display: flex;
@@ -46,7 +46,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(36, 35, 33, 0.06);
   flex-shrink: 0;
 }
 
@@ -66,7 +66,7 @@
   width: 30px;
   height: 30px;
   border-radius: var(--radius-sm, 6px);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border: none;
   background: none;
   cursor: pointer;
@@ -77,7 +77,7 @@
 
 .modal-close-btn:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(36, 35, 33, 0.08);
 }
 
 /* ── Body ─────────────────────────────────────────────────────────────────── */
@@ -97,6 +97,6 @@
   justify-content: flex-end;
   gap: 10px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(36, 35, 33, 0.06);
   margin-top: 16px;
 }

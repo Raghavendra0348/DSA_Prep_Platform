@@ -1,7 +1,7 @@
 .site-footer {
   margin-top: auto;
   background: var(--bg-primary);
-  border-top: 1px solid #303833;
+  border-top: 1px solid #BDB6AB;
   color: var(--text-secondary);
   position: relative;
   z-index: 10;
@@ -16,22 +16,22 @@
   align-items: center;
   gap: 32px;
   padding-bottom: 36px;
-  border-bottom: 1px solid #303833;
+  border-bottom: 1px solid #BDB6AB;
 }
 .footer-logo { display: inline-flex; align-items: center; gap: 10px; width: fit-content; color: var(--text-primary); }
-.footer-logo-icon { display: flex; color: var(--accent); }
+.footer-logo-icon { display: flex; color: var(--accent-text); }
 .footer-logo-text { font-size: 23px; font-weight: 600; letter-spacing: -.04em; }
 .footer-desc { font-size: 13px; line-height: 1.8; max-width: 430px; }
-.site-footer .footer-start-link { justify-self: end; display: inline-flex; align-items: center; gap: 12px; color: var(--accent); font-size: 13px; }
+.site-footer .footer-start-link { justify-self: end; display: inline-flex; align-items: center; gap: 12px; color: var(--accent-text); font-size: 13px; }
 .footer-col-title { font: 11px/1.5 ui-monospace, monospace; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--text-primary); margin-bottom: 18px; }
 .footer-link-list { display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .site-footer .footer-link-list a { display: inline-block; font-size: 13px; line-height: 1.65; color: var(--text-secondary); text-decoration: none; }
 .site-footer a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
-.site-footer .footer-link-highlight { color: var(--accent); margin-top: 6px; }
-.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid #303833; padding-top: 22px; }
+.site-footer .footer-link-highlight { color: var(--accent-text); margin-top: 6px; }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid #BDB6AB; padding-top: 22px; }
 .footer-copyright { font-size: 11px; line-height: 1.7; color: var(--text-secondary); }
 .btn-back-to-top { display: inline-flex; align-items: center; gap: 14px; padding: 10px 0 10px 12px; color: var(--text-primary); font-size: 12px; white-space: nowrap; }
-.btn-back-to-top:hover { color: var(--accent); }
+.btn-back-to-top:hover { color: var(--accent-text); }
 @media (max-width: 900px) {
   .footer-col-brand { grid-template-columns: 1fr 2fr; gap: 20px; }
   .site-footer .footer-start-link { grid-column: 2; justify-self: start; }

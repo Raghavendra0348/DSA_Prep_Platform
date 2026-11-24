@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   box-shadow: none;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(36, 35, 33, 0.15);
   transition: transform var(--duration-normal, 250ms) var(--ease-smooth),
               box-shadow var(--duration-normal, 250ms) var(--ease-smooth);
 }

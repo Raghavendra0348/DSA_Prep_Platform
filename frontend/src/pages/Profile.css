@@ -22,7 +22,7 @@
 }
 
 .profile-eyebrow {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .profile-page-header h1 {
@@ -88,7 +88,7 @@
   align-items: center;
   justify-content: center;
   overflow: visible;
-  color: #fff;
+  color: var(--on-accent);
   font-weight: var(--fw-bold);
   background: var(--gradient-accent);
   box-shadow: none;
@@ -98,7 +98,7 @@
   position: relative;
   width: 86px;
   height: 86px;
-  border: 3px solid rgba(255, 255, 255, 0.15);
+  border: 3px solid rgba(36, 35, 33, 0.15);
   border-radius: 28px;
   font-size: 34px;
 }
@@ -174,9 +174,9 @@
   min-width: 0;
   gap: 9px;
   padding: 10px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(36, 35, 33, 0.06);
   border-radius: var(--radius-md);
-  background: rgba(17, 23, 19, 0.3);
+  background: var(--bg-secondary);
 }
 
 .profile-detail-icon,
@@ -202,7 +202,7 @@
 }
 
 .profile-detail-label {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 10px;
   font-weight: var(--fw-semibold);
   letter-spacing: 0.06em;
@@ -259,7 +259,7 @@
 }
 
 .profile-section-icon-security {
-  color: #9ee6aa;
+  color: #206534;
   background: rgba(63, 185, 80, 0.12);
 }
 
@@ -302,9 +302,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(36, 35, 33, 0.07);
   border-radius: var(--radius-md);
-  background: rgba(17, 23, 19, 0.4);
+  background: var(--bg-secondary);
   gap: 14px;
 }
 
@@ -322,8 +322,8 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(36, 35, 33, 0.06);
+  border: 1px solid rgba(36, 35, 33, 0.08);
   flex-shrink: 0;
 }
 
@@ -357,15 +357,15 @@
 }
 
 .profile-badge-active {
-  color: #9ee6aa;
+  color: #206534;
   background: rgba(63, 185, 80, 0.12);
   border: 1px solid rgba(63, 185, 80, 0.25);
 }
 
 .profile-badge-inactive {
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  background: rgba(36, 35, 33, 0.05);
+  border: 1px solid rgba(36, 35, 33, 0.08);
 }
 
 /* ── Security card ────────────────────────────────────────────────────────── */
@@ -383,7 +383,7 @@
   padding: 5px 9px;
   border: 1px solid rgba(63, 185, 80, 0.23);
   border-radius: var(--radius-full);
-  color: #91dda0;
+  color: #206534;
   background: rgba(63, 185, 80, 0.08);
 }
 
@@ -485,11 +485,11 @@
   .profile-card, .profile-pw-card { padding: 16px; }
 }
 
-/* Shared charcoal and green design system. */
+/* Shared ivory and vermilion design system. */
 
 .profile-card-orb { display: none; }
 .profile-page-header h1 { font-size: clamp(28px, 4vw, 34px); font-weight: 600; }
-.profile-avatar { background: var(--accent-dim); color: var(--accent); }
+.profile-avatar { background: var(--accent-dim); color: var(--accent-text); }
 .profile-page-header h1 {
   font-size: clamp(28px, 4vw, 34px);
   font-weight: 600;

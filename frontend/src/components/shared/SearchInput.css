@@ -7,7 +7,7 @@
 .search-input-icon {
   position: absolute;
   left: 14px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   pointer-events: none;
 }
 
@@ -21,7 +21,7 @@
   right: 10px;
   display: flex;
   align-items: center;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 4px;
   border-radius: var(--radius-sm);
   transition: all var(--transition);

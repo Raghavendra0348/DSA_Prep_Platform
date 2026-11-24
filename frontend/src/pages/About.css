@@ -29,7 +29,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   padding: 4px 12px;
@@ -47,7 +47,7 @@
 }
 
 .about-highlight {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .about-subtitle {
@@ -78,15 +78,15 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #ffffff;
-  background: #238636;
+  color: var(--on-accent);
+  background: #C7472B;
   border: 1px solid rgba(236, 238, 233, 0.1);
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
 .btn-about-primary:hover {
-  background: #2ea043;
+  background: #A93620;
 }
 
 .btn-about-secondary {
@@ -97,7 +97,7 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #c4cdc6;
+  color: #625C54;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   text-decoration: none;
@@ -106,7 +106,7 @@
 
 .btn-about-secondary:hover {
   background: var(--bg-hover);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 
@@ -147,13 +147,13 @@
 .icon-cyan {
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .icon-purple {
   background: rgba(168, 85, 247, 0.1);
   border: 1px solid rgba(168, 85, 247, 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .icon-emerald {
@@ -165,7 +165,7 @@
 .icon-amber {
   background: rgba(245, 158, 11, 0.1);
   border: 1px solid rgba(245, 158, 11, 0.25);
-  color: #fbbf24;
+  color: #8A5700;
 }
 
 .about-stat-val {
@@ -209,7 +209,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 10px;
 }
 
@@ -264,7 +264,7 @@
 }
 
 .principle-icon {
-  color: #3fb950;
+  color: #206534;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -340,25 +340,25 @@
 
 .tier-maang .tier-badge-top {
   background: rgba(239, 71, 67, 0.12);
-  color: #f85149;
+  color: #A52732;
   border: 1px solid rgba(239, 71, 67, 0.3);
 }
 
 .tier-unicorns .tier-badge-top {
   background: rgba(168, 85, 247, 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
 .tier-fintech .tier-badge-top {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
 }
 
 .tier-service .tier-badge-top {
   background: rgba(63, 185, 80, 0.12);
-  color: #3fb950;
+  color: #206534;
   border: 1px solid rgba(63, 185, 80, 0.3);
 }
 
@@ -382,7 +382,7 @@
 .tier-examples {
   font-size: 11.5px;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding-top: 10px;
   border-top: 1px solid var(--bg-hover);
 }

@@ -27,7 +27,7 @@
 
 .pagination-btn.active {
   background: var(--accent);
-  color: var(--bg-primary);
+  color: var(--on-accent);
   font-weight: 600;
 }
 
@@ -37,7 +37,7 @@
 }
 
 .pagination-dots {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 0 4px;
   font-size: 14px;
 }

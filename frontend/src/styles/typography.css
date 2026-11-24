@@ -54,8 +54,8 @@
 /* ── Color Utilities ───────────────────────────────────────────────────────── */
 .text-primary   { color: var(--text-primary); }
 .text-secondary { color: var(--text-secondary); }
-.text-muted     { color: var(--text-muted); }
-.text-accent    { color: var(--accent); }
+.text-muted     { color: var(--text-secondary); }
+.text-accent    { color: var(--accent-text); }
 .text-success   { color: var(--solved); }
 .text-warning   { color: var(--medium); }
 .text-danger    { color: var(--hard); }
@@ -87,13 +87,13 @@
   font-weight: var(--fw-semibold);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .text-caption {
   font-size: var(--font-xs);
   font-weight: var(--fw-normal);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: var(--lh-relaxed);
 }
 

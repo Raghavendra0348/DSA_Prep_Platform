@@ -11,8 +11,8 @@
 .otp-digit-box {
   width: 48px;
   height: 56px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(36, 35, 33, 0.04);
+  border: 1.5px solid rgba(36, 35, 33, 0.12);
   border-radius: var(--radius-md);
   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   font-size: 22px;
@@ -35,7 +35,7 @@
 .otp-digit-box.has-value {
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.04);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .otp-digit-box:disabled {

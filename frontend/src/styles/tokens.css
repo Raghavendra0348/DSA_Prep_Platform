@@ -56,9 +56,9 @@
   --shadow-glow-purple:  none;
 
   /* ── Extended Color Palette ────────────────────────────────────────────── */
-  --purple:       #b9d98b;
+  --purple:       #C7472B;
   --purple-dim:   rgba(var(--accent-rgb), 0.15);
-  --accent-dim:   rgba(var(--accent-rgb), 0.12);
+  --accent-dim:   rgba(var(--accent-rgb), 0.08);
   --easy-dim:     rgba(0, 184, 163, 0.12);
   --medium-dim:   rgba(255, 161, 22, 0.12);
   --hard-dim:     rgba(239, 71, 67, 0.12);
@@ -78,7 +78,7 @@
   --glass-bg:       var(--bg-secondary);
   --glass-bg-light: var(--bg-card);
   --glass-border:   var(--border);
-  --glass-border-strong: #58675b;
+  --glass-border-strong: #555047;
   --glass-blur:     none;
   --glass-blur-sm:  none;
 

@@ -55,6 +55,10 @@ coverage/
 .nyc_output/
 .eslintcache
 
+# Local browser tooling and generated review artifacts
+/.playwright-cli/
+/output/
+
 # ── Raw Datasets & Large Data ────────────────────────────────────────────────
 leetcode-company-wise-problems/
 

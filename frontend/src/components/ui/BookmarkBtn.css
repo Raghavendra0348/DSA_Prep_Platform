@@ -5,7 +5,7 @@
   justify-content: center;
   padding: 6px;
   border-radius: var(--radius-sm, 6px);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   transition: color var(--duration-fast, 150ms) ease,
               background var(--duration-fast, 150ms) ease,
               transform var(--duration-fast, 150ms) var(--ease-spring, cubic-bezier(0.34,1.56,0.64,1));
@@ -14,12 +14,12 @@
 }
 
 .bookmark-btn:hover {
-  color: var(--medium, #ffa116);
+  color: var(--medium, #8A5700);
   background: rgba(255, 161, 22, 0.1);
 }
 
 .bookmark-btn.active {
-  color: var(--medium, #ffa116);
+  color: var(--medium, #8A5700);
   animation: starBurst 0.4s var(--ease-spring, cubic-bezier(0.34,1.56,0.64,1));
 }
 

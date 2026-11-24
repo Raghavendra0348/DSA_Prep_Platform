@@ -27,7 +27,7 @@
 }
 
 .progress-bar-max {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-weight: 400;
 }
 

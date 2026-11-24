@@ -39,7 +39,7 @@
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 12px;
   font-weight: 500;
   margin-bottom: 16px;
@@ -104,16 +104,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 
 .search-command-bar:focus-within .search-main-icon {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .search-spinner {
-  color: var(--accent);
+  color: var(--accent-text);
   animation: spin-slow 1s linear infinite;
 }
 
@@ -134,7 +134,7 @@
 }
 
 .search-field::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 15px;
 }
 
@@ -153,7 +153,7 @@
   padding: 5px;
   border-radius: 999px;
   background: var(--bg-hover);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   transition: all var(--transition);
 }
 
@@ -172,7 +172,7 @@
   border-radius: 5px;
   font-size: 11px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--bg-secondary);
   border: 1px solid var(--border);
 }
@@ -208,7 +208,7 @@
 
 .search-cat-tab.active {
   background: var(--accent);
-  color: var(--bg-primary);
+  color: var(--on-accent);
   border-color: var(--accent);
   font-weight: 600;
 }
@@ -223,7 +223,7 @@
 
 .search-cat-count.count-active {
   background: rgba(0, 0, 0, 0.2);
-  color: var(--bg-primary);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -253,7 +253,7 @@
 .search-filter-label {
   font-size: 12px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-right: 4px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -310,7 +310,7 @@
 }
 
 .search-sort-icon {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 
@@ -382,7 +382,7 @@ mark.search-highlight {
   align-items: center;
   gap: 5px;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   transition: color var(--transition);
 }
 
@@ -395,7 +395,7 @@ mark.search-highlight {
   align-items: center;
   gap: 3px;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
   transition: gap var(--transition);
 }
@@ -446,7 +446,7 @@ mark.search-highlight {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border-radius: 50%;
   padding: 2px;
   transition: color var(--transition), transform var(--transition);
@@ -490,12 +490,12 @@ mark.search-highlight {
 }
 
 .trending-arrow-icon {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   transition: color var(--transition), transform var(--transition);
 }
 
 .trending-company-card:hover .trending-arrow-icon {
-  color: var(--accent);
+  color: var(--accent-text);
   transform: translate(2px, -2px);
 }
 
@@ -586,7 +586,7 @@ mark.search-highlight {
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
   transition: gap var(--transition);
 }
@@ -679,7 +679,7 @@ mark.search-highlight {
   padding: 1px 6px;
   border-radius: 4px;
   background: var(--bg-secondary);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border: 1px solid var(--border);
 }
 
@@ -692,7 +692,7 @@ mark.search-highlight {
 }
 
 .company-tag-intro {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 11px;
 }
 
@@ -707,7 +707,7 @@ mark.search-highlight {
 }
 
 .search-company-more {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 11px;
 }
 
@@ -725,13 +725,13 @@ mark.search-highlight {
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border: 1px solid transparent;
   transition: all var(--transition);
 }
 
 .search-leetcode-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--bg-hover);
   border-color: var(--border);
 }
@@ -805,7 +805,7 @@ mark.search-highlight {
   justify-content: flex-end;
   gap: 4px;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-top: 4px;
   transition: color var(--transition);
 }
@@ -815,7 +815,7 @@ mark.search-highlight {
 }
 
 .search-company-card:hover .search-company-hover-action {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .search-company-card:hover .hover-arrow {
@@ -862,7 +862,7 @@ mark.search-highlight {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
@@ -889,12 +889,12 @@ mark.search-highlight {
 }
 
 .search-topic-hover-arrow {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   transition: all var(--transition);
 }
 
 .search-topic-card:hover .search-topic-hover-arrow {
-  color: var(--accent);
+  color: var(--accent-text);
   transform: translateX(2px);
 }
 
@@ -950,7 +950,7 @@ mark.search-highlight {
   align-items: center;
   justify-content: center;
   margin: 0 auto 18px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .empty-title {
@@ -983,7 +983,7 @@ mark.search-highlight {
 .empty-suggestions-label {
   display: block;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 10px;
 }
 
@@ -1006,7 +1006,7 @@ mark.search-highlight {
 
 .suggestion-chip:hover {
   background: var(--bg-hover);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 
@@ -1027,7 +1027,7 @@ mark.search-highlight {
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .kb-hint kbd {
@@ -1334,7 +1334,7 @@ mark.search-highlight {
   }
 }
 
-/* Shared charcoal and green design system. */
+/* Shared ivory and vermilion design system. */
 
 .search-page { max-width: var(--container-max); }
 .search-ambient-glow { display: none; }

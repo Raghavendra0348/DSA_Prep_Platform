@@ -3,13 +3,13 @@ export default {
   important: '.liquid-metal-hero',
   corePlugins: { preflight: false, container: false },
   theme: { extend: { colors: {
-    background: '#111713', foreground: '#f4f5f0',
-    primary: { DEFAULT: '#b9d98b', foreground: '#182015' },
-    secondary: { DEFAULT: '#28342b', foreground: '#f4f5f0' },
+    background: '#F4F0E8', foreground: '#242321',
+    primary: { DEFAULT: '#C7472B', foreground: '#FFFFFF' },
+    secondary: { DEFAULT: '#E5DED2', foreground: '#242321' },
     destructive: { DEFAULT: '#dc3545', foreground: '#ffffff' },
-    accent: { DEFAULT: '#28342b', foreground: '#f4f5f0' },
-    card: { DEFAULT: '#1b231d', foreground: '#f4f5f0' },
-    muted: { foreground: '#a6afa8' }, border: '#465348', input: '#465348', ring: '#b9d98b'
+    accent: { DEFAULT: '#E5DED2', foreground: '#242321' },
+    card: { DEFAULT: '#EBE5DA', foreground: '#242321' },
+    muted: { foreground: '#625C54' }, border: '#BDB6AB', input: '#BDB6AB', ring: '#C7472B'
   } } },
   plugins: [],
 };

@@ -10,35 +10,37 @@
 /* ── Design Tokens ────────────────────────────────────────────────────────── */
 :root {
   /* Backgrounds */
-  --bg-primary:    #111713;
-  --bg-secondary:  #1b231d;
-  --bg-card:       #1f2922;
-  --bg-hover:      #28342b;
+  --bg-primary:    #F4F0E8;
+  --bg-secondary:  #EBE5DA;
+  --bg-card:       #FAF7F1;
+  --bg-hover:      #E5DED2;
 
   /* Borders */
-  --border:        #354138;
-  --border-muted:  #28342b;
+  --border:        #BDB6AB;
+  --border-strong: #555047;
+  --border-muted:  #E5DED2;
 
   /* Text */
-  --text-primary:  #eceee9;
-  --text-secondary:#a6afa8;
-  --text-muted:    #98a49b;
+  --text-primary:  #242321;
+  --text-secondary:#625C54;
+  --text-muted:    #71695F;
 
   /* Accent */
-  --accent:        #b9d98b;
-  --accent-rgb:    185, 217, 139;
-  --on-accent:     #182015;
-  --accent-hover:  #d0e5b3;
+  --accent:        #C7472B;
+  --accent-rgb:    199, 71, 43;
+  --on-accent:     #FFFFFF;
+  --accent-hover:  #A93620;
+  --accent-text:   #A93620;
 
   /* Difficulty */
-  --easy:          #22c55e;
-  --medium:        #ffb800;
-  --hard:          #ff3366;
+  --easy:          #206534;
+  --medium:        #8A5700;
+  --hard:          #A52732;
 
   /* Status */
-  --solved:        #3fb950;
-  --attempted:     #d29922;
-  --unsolved:      #354138;
+  --solved:        #206534;
+  --attempted:     #8A5700;
+  --unsolved:      #BDB6AB;
 
   /* Shape */
   --radius-sm:  6px;
@@ -76,7 +78,7 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   transition: color var(--transition);
 }
@@ -109,7 +111,7 @@ ul, ol {
   top: -100px;
   left: 16px;
   background: var(--accent);
-  color: var(--bg-primary);
+  color: var(--on-accent);
   padding: 8px 16px;
   border-radius: var(--radius-md);
   font-weight: 600;
@@ -189,7 +191,7 @@ ul, ol {
 
 .btn-primary {
   background: var(--accent);
-  color: var(--bg-primary);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
@@ -216,7 +218,7 @@ ul, ol {
 
 .btn-gradient {
   background: var(--gradient-accent);
-  color: #fff;
+  color: var(--on-accent);
   border: none;
   box-shadow: none;
 }
@@ -228,7 +230,7 @@ ul, ol {
 
 .btn-danger {
   background: var(--hard);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-danger:hover {
@@ -283,7 +285,7 @@ ul, ol {
 }
 
 .chip:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.08);
 }
@@ -308,7 +310,7 @@ ul, ol {
 }
 
 .input::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ── Skeleton Loading ─────────────────────────────────────────────────────── */
@@ -317,7 +319,7 @@ ul, ol {
     90deg,
     var(--bg-card)  0%,
     var(--bg-hover) 40%,
-    rgba(255,255,255,0.06) 50%,
+    rgba(36, 35, 33, 0.06) 50%,
     var(--bg-hover) 60%,
     var(--bg-card)  100%
   );
@@ -334,7 +336,7 @@ ul, ol {
 /* ── Status Colors ────────────────────────────────────────────────────────── */
 .status-solved    { color: var(--solved); }
 .status-attempted { color: var(--attempted); }
-.status-unsolved  { color: var(--text-muted); }
+.status-unsolved  { color: var(--text-secondary); }
 
 /* ── Divider ──────────────────────────────────────────────────────────────── */
 .divider {
@@ -390,7 +392,7 @@ ul, ol {
 }
 
 .filter-toggle.active {
-  color: var(--bg-primary);
+  color: var(--on-accent);
 }
 
 .filter-easy.active   { background: var(--easy);   border-color: var(--easy); }
@@ -462,7 +464,7 @@ ul, ol {
   color: var(--text-primary);
 }
 
-/* Shared charcoal and green design system. */
+/* Shared ivory and vermilion design system. */
 
 .btn, .input, .filter-select, .dropdown-trigger { border-radius: var(--radius-sm); }
 .btn { min-height: 38px; justify-content: center; font-weight: 600; }
@@ -470,7 +472,7 @@ ul, ol {
 .btn-primary:hover, .btn-gradient:hover { background: var(--accent-hover); color: var(--on-accent); transform: none; }
 .btn:disabled, button:disabled { cursor: not-allowed; }
 .card { background: var(--bg-secondary); border-color: var(--border); box-shadow: none; }
-.card:hover { border-color: #58675b; box-shadow: none; transform: none; }
+.card:hover { border-color: #555047; box-shadow: none; transform: none; }
 .input { background: var(--bg-secondary); min-height: 40px; }
 .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12); }
 .badge { border-radius: 4px; font-weight: 500; letter-spacing: 0; }

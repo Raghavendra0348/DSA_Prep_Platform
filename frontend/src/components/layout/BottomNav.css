@@ -7,7 +7,7 @@
   .bottom-nav-item { display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: center; min-width: 0; height: 100%; gap: 4px; color: var(--text-secondary); font-size: 11px; }
   .bottom-nav-icon-wrap { display: flex; align-items: center; justify-content: center; width: 34px; height: 28px; border-radius: var(--radius-sm); }
   .bottom-nav-label { font-size: 10px; line-height: 1.2; }
-  .bottom-nav-item.active, .bottom-nav-item:hover { color: var(--accent); }
+  .bottom-nav-item.active, .bottom-nav-item:hover { color: var(--accent-text); }
   .bottom-nav-item.active .bottom-nav-icon-wrap { background: var(--accent-dim); }
   .menu__border { display: none; }
   .bottom-profile-menu { background: var(--bg-secondary); border-color: var(--border); box-shadow: var(--shadow-lg); }
@@ -33,7 +33,7 @@
     background: var(--bg-secondary);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(36, 35, 33, 0.10);
     border-radius: var(--radius-md);
     box-shadow:
       var(--shadow-lg);
@@ -58,7 +58,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: var(--text-primary);
     font-size: 17px;
     font-weight: 700;
     box-shadow: var(--shadow-lg);
@@ -92,7 +92,7 @@
 
   .profile-menu-divider {
     height: 1px;
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(36, 35, 33, 0.07);
     margin: 4px 4px 6px;
   }
 
@@ -110,7 +110,7 @@
     border-radius: var(--radius-md);
     font-size: 13.5px;
     font-weight: 500;
-    color: #c4cdc6;
+    color: #625C54;
     text-decoration: none;
     background: transparent;
     border: none;
@@ -123,18 +123,18 @@
 
   .profile-menu-item:hover,
   .profile-menu-item:focus-visible {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(36, 35, 33, 0.07);
     color: var(--text-primary);
   }
 
   .profile-menu-item.active {
     background: rgba(var(--accent-rgb), 0.12);
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
 
   .profile-menu-item.active .profile-menu-icon {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 
   .profile-menu-item:active {
@@ -148,21 +148,21 @@
   }
 
   .profile-menu-logout {
-    color: #f85149;
+    color: #A52732;
     margin-top: 2px;
   }
 
   .profile-menu-logout .logout-icon {
-    color: #f85149;
+    color: #A52732;
   }
 
   .profile-menu-logout:hover {
     background: rgba(248, 81, 73, 0.12);
-    color: #ff7b72;
+    color: #A52732;
   }
 
   .profile-menu-logout:hover .logout-icon {
-    color: #ff7b72;
+    color: #A52732;
   }
 }
 .logout-dialog {
@@ -186,7 +186,7 @@
   height: 42px;
   border-radius: 12px;
   background: rgba(248, 81, 73, 0.12);
-  color: #f85149;
+  color: #A52732;
   flex-shrink: 0;
 }
 
@@ -215,8 +215,8 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(36, 35, 33, 0.04);
+  border: 1px solid rgba(36, 35, 33, 0.07);
   border-radius: 12px;
 }
 
@@ -228,7 +228,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--text-primary);
   font-size: 15px;
   font-weight: 700;
   flex-shrink: 0;
@@ -263,7 +263,7 @@
   align-items: center;
   gap: 8px;
   font-size: 12.5px;
-  color: #3fb950;
+  color: #206534;
   padding: 8px 10px;
   background: rgba(63, 185, 80, 0.07);
   border: 1px solid rgba(63, 185, 80, 0.15);
@@ -281,15 +281,15 @@
   border-radius: 10px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #c4cdc6;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #625C54;
+  background: rgba(36, 35, 33, 0.06);
+  border: 1px solid rgba(36, 35, 33, 0.10);
   cursor: pointer;
   transition: all 0.18s ease;
 }
 
 .logout-btn-cancel:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(36, 35, 33, 0.10);
   color: var(--text-primary);
 }
 
@@ -301,7 +301,7 @@
   border-radius: 10px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-primary);
   background: var(--bg-secondary);
   border: none;
   cursor: pointer;

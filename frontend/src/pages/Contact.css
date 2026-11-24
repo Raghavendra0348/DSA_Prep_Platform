@@ -30,7 +30,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   padding: 4px 12px;
@@ -106,11 +106,11 @@
 .form-group label {
   font-size: 12.5px;
   font-weight: 600;
-  color: #c4cdc6;
+  color: #625C54;
 }
 
 .req {
-  color: #f85149;
+  color: #A52732;
 }
 
 .input-field,
@@ -137,7 +137,7 @@
 
 .input-field::placeholder,
 .textarea-field::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .textarea-field {
@@ -158,8 +158,8 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #ffffff;
-  background: #238636;
+  color: var(--on-accent);
+  background: #C7472B;
   border: 1px solid rgba(236, 238, 233, 0.1);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -168,7 +168,7 @@
 }
 
 .btn-submit-contact:hover:not(:disabled) {
-  background: #2ea043;
+  background: #A93620;
 }
 
 .btn-submit-contact:disabled {
@@ -191,7 +191,7 @@
   border-radius: 50%;
   background: rgba(63, 185, 80, 0.12);
   border: 1px solid rgba(63, 185, 80, 0.3);
-  color: #3fb950;
+  color: #206534;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -224,7 +224,7 @@
   border-radius: 8px;
   background: var(--bg-hover);
   border: 1px solid var(--border);
-  color: #c4cdc6;
+  color: #625C54;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -233,7 +233,7 @@
 
 .btn-send-another:hover {
   background: var(--border);
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 /* ── Sidebar Channels ─────────────────────────────────────────────────────── */
@@ -267,7 +267,7 @@
 .icon-mail {
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .icon-github {
@@ -279,7 +279,7 @@
 .icon-discord {
   background: rgba(168, 85, 247, 0.1);
   border: 1px solid rgba(168, 85, 247, 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .channel-body h4 {
@@ -302,7 +302,7 @@
   gap: 4px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   transition: color 0.15s ease;
 }
@@ -331,7 +331,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 8px;
 }
 
@@ -385,7 +385,7 @@
 }
 
 .faq-question-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .faq-answer {
@@ -416,7 +416,7 @@
   .contact-hero h1 { font-size: 22px; }
 }
 
-/* Shared charcoal and green design system. */
+/* Shared ivory and vermilion design system. */
 
 .contact-title { font-size: clamp(28px, 4vw, 34px); font-weight: 600; }
 .btn-submit-contact { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); }

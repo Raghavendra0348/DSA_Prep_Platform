@@ -60,6 +60,7 @@ export function useLanding() {
     featured:    featuredQuery.data ?? [],
     allCompanies: slugsQuery.data ?? [],   // may be empty while loading
     loading,
+    companiesLoading: featuredQuery.isPending,
     error: statsQuery.isError
       ? (statsQuery.error?.message ?? 'Failed to load data')
       : null,

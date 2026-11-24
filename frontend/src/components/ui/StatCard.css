@@ -14,7 +14,7 @@
 
 .stat-card.card:hover {
   background: var(--bg-card);
-  border-color: #58675b;
+  border-color: #555047;
 }
 
 /* ── Icon ─────────────────────────────────────────────────────────────────── */
@@ -25,8 +25,8 @@
   width: 42px;
   height: 42px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(36, 35, 33, 0.06);
+  border: 1px solid rgba(36, 35, 33, 0.08);
   margin-bottom: 2px;
   flex-shrink: 0;
   transition: transform 0.25s ease;
@@ -64,13 +64,13 @@
 }
 
 .stat-trend-up {
-  color: var(--solved, #3fb950);
+  color: var(--solved, #206534);
   background: rgba(63, 185, 80, 0.1);
   border: 1px solid rgba(63, 185, 80, 0.2);
 }
 
 .stat-trend-down {
-  color: var(--hard, #ef4743);
+  color: var(--hard, #A52732);
   background: rgba(239, 71, 67, 0.1);
   border: 1px solid rgba(239, 71, 67, 0.2);
 }

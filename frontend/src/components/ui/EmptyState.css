@@ -22,7 +22,7 @@
 }
 
 .empty-state-icon {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   opacity: 0.7;
 }
 

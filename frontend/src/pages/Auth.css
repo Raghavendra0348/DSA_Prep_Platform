@@ -28,7 +28,7 @@
   width: 100%;
   max-width: 420px;
   background: var(--bg-card, var(--bg-secondary));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(36, 35, 33, 0.08);
   border-radius: var(--radius-md);
   padding: 36px 28px;
   box-shadow:
@@ -110,8 +110,8 @@
 }
 
 .auth-google-btn-custom:hover {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(36, 35, 33, 0.25);
+  background: rgba(36, 35, 33, 0.06);
   box-shadow: none;
 }
 
@@ -146,7 +146,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ── Error Banner ─────────────────────────────────────────────────────────── */
@@ -158,7 +158,7 @@
   border-radius: var(--radius-md);
   background: rgba(239, 71, 67, 0.12);
   border: 1px solid rgba(239, 71, 67, 0.25);
-  color: #ff7b72;
+  color: #A52732;
   font-size: 13px;
   margin-bottom: 18px;
   animation: authShake 0.3s ease;
@@ -199,7 +199,7 @@
 .auth-input-icon {
   position: absolute;
   left: 14px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   pointer-events: none;
 }
 
@@ -216,7 +216,7 @@
 }
 
 .auth-input-pill::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .auth-input-pill:focus {
@@ -231,7 +231,7 @@
   right: 12px;
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -251,7 +251,7 @@
   height: 44px;
   border-radius: 9999px;
   background: var(--text-primary);
-  color: var(--bg-primary);
+  color: var(--on-accent);
   font-weight: 600;
   font-size: 14px;
   display: flex;
@@ -287,7 +287,7 @@
 }
 
 .auth-switch a {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   text-decoration: none;
   margin-left: 4px;
@@ -302,7 +302,7 @@
   text-align: center;
   margin-top: 20px;
   font-size: 11.5px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.55;
 }
 
@@ -341,7 +341,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0 auto 16px;
   box-shadow: none;
 }
@@ -350,8 +350,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(36, 35, 33, 0.04);
+  border: 1px solid rgba(36, 35, 33, 0.08);
   padding: 5px 12px;
   border-radius: 9999px;
   font-size: 13px;
@@ -360,7 +360,7 @@
 }
 
 .auth-otp-target strong {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .auth-otp-change-btn {
@@ -402,7 +402,7 @@
 .auth-resend-link {
   background: none;
   border: none;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -419,7 +419,7 @@
 }
 
 .auth-resend-link:disabled {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: not-allowed;
 }
 
@@ -446,7 +446,7 @@
 }
 
 
-/* Shared charcoal and green design system. */
+/* Shared ivory and vermilion design system. */
 
 .auth-page::before { display: none; }
 .auth-card { background: var(--bg-secondary); border-color: var(--border); }

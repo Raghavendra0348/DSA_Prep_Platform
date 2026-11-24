@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import {
   Code2, Menu, X, LayoutDashboard, Bookmark, User, LogOut,
   Building2, BookOpen, Search, ChevronDown, Sparkles, Command,
-  ArrowRight, CheckCircle2
+  ArrowRight
 } from 'lucide-react';
 import { useSearch } from '../../hooks/useSearch';
 import { useToast } from '../../hooks/useToast';
@@ -17,6 +17,7 @@ export default function Navbar({ onOpenPalette }) {
   const { user, logout } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const isHome = useLocation().pathname === '/';
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -38,14 +39,9 @@ export default function Navbar({ onOpenPalette }) {
   useClickOutside(dropdownRef, () => setDropdownOpen(false), dropdownOpen);
   useClickOutside(searchRef, () => setSearchOpen(false), searchOpen);
 
-  // Keyboard shortcut Cmd+K focuses the search bar
+  // App owns Ctrl+K; Escape closes local menus and inline search.
   useEffect(() => {
     function handleKeyDown(e) {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-        setSearchOpen(true);
-      }
       if (e.key === 'Escape') {
         setDropdownOpen(false);
         setMenuOpen(false);
@@ -56,7 +52,7 @@ export default function Navbar({ onOpenPalette }) {
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [setSearchQuery]);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -117,7 +113,7 @@ export default function Navbar({ onOpenPalette }) {
 
   return (
     <>
-    <header className="navbar-header">
+    <header className={`navbar-header${isHome ? ' navbar-home' : ''}`}>
       <nav className="navbar">
         <div className="navbar-inner container">
 
@@ -149,7 +145,7 @@ export default function Navbar({ onOpenPalette }) {
             </div>
 
             {/* Powered Quick Search Bar */}
-            <div className="navbar-search-wrap" ref={searchRef}>
+            {!isHome && <div className="navbar-search-wrap" ref={searchRef}>
               <form className="navbar-search-form" onSubmit={handleSearchSubmit}>
                 <Search size={14} className="navbar-search-icon" />
                 <input
@@ -157,6 +153,7 @@ export default function Navbar({ onOpenPalette }) {
                   type="text"
                   className="navbar-search-input"
                   placeholder="Quick Search..."
+                  aria-label="Quick search"
                   value={searchQuery}
                   onChange={handleSearchInput}
                   onFocus={() => setSearchOpen(true)}
@@ -255,7 +252,7 @@ export default function Navbar({ onOpenPalette }) {
                   )}
                 </div>
               )}
-            </div>
+            </div>}
           </div>
 
           {/* ── Right: Auth / Profile ────────────────────────────────────── */}
@@ -307,7 +304,7 @@ export default function Navbar({ onOpenPalette }) {
               <div className="auth-buttons">
                 <Link to="/login" className="btn-nav-ghost">Log In</Link>
                 <Link to="/register" className="btn-nav-primary">
-                  <Sparkles size={14} /><span>Get Started</span>
+                  {!isHome}<span>Get Started</span>
                 </Link>
               </div>
             )}
@@ -425,7 +422,7 @@ export default function Navbar({ onOpenPalette }) {
           </div>
         )}
 
-       
+
 
         <div className="logout-actions">
           <button

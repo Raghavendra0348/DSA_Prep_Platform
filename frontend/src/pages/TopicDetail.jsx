@@ -15,9 +15,9 @@ import EmptyState from '../components/ui/EmptyState';
 import './TopicDetail.css';
 
 const DIFFICULTIES = [
-  { key: 'EASY',   label: 'Easy',   color: '#3fb950', bg: 'rgba(63, 185, 80, 0.12)' },
-  { key: 'MEDIUM', label: 'Medium', color: '#d29922', bg: 'rgba(210, 153, 34, 0.12)' },
-  { key: 'HARD',   label: 'Hard',   color: '#f85149', bg: 'rgba(248, 81, 73, 0.12)' },
+  { key: 'EASY',   label: 'Easy',   color: 'var(--easy)', bg: 'rgba(63, 185, 80, 0.12)' },
+  { key: 'MEDIUM', label: 'Medium', color: 'var(--medium)', bg: 'rgba(210, 153, 34, 0.12)' },
+  { key: 'HARD',   label: 'Hard',   color: 'var(--hard)', bg: 'rgba(248, 81, 73, 0.12)' },
 ];
 
 export default function TopicDetail() {

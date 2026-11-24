@@ -14,16 +14,16 @@
   text-decoration: none;
   margin-bottom: 20px;
   padding: 6px 12px;
-  background: rgba(27, 35, 29, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-secondary);
+  border: 1px solid rgba(36, 35, 33, 0.06);
   border-radius: 10px;
   transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .back-link-btn:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(36, 35, 33, 0.08);
+  border-color: rgba(36, 35, 33, 0.15);
   transform: translateX(-3px);
 }
 
@@ -43,7 +43,7 @@
   gap: 20px;
   padding: 24px 28px;
   background: var(--bg-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(36, 35, 33, 0.08);
   border-radius: var(--radius-md);
   margin-bottom: 28px;
   box-shadow: none;
@@ -61,7 +61,7 @@
   border-radius: var(--radius-md);
   background: var(--bg-secondary);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,8 +98,8 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
-  background: rgba(27, 35, 29, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-secondary);
+  border: 1px solid rgba(36, 35, 33, 0.08);
   color: var(--text-secondary);
 }
 
@@ -114,9 +114,9 @@
   border-radius: 50%;
 }
 
-.stat-chip.easy .dot { background: #3fb950; box-shadow: none; }
-.stat-chip.medium .dot { background: #d29922; box-shadow: none; }
-.stat-chip.hard .dot { background: #f85149; box-shadow: none; }
+.stat-chip.easy .dot { background: #206534; box-shadow: none; }
+.stat-chip.medium .dot { background: #8A5700; box-shadow: none; }
+.stat-chip.hard .dot { background: #A52732; box-shadow: none; }
 
 /* ── Controls Bar: In-page Search + Difficulty Filters ─────────────────────── */
 .topic-controls-bar {
@@ -140,15 +140,15 @@
 .topic-search-wrap .search-icon {
   position: absolute;
   left: 14px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   pointer-events: none;
 }
 
 .topic-search-input {
   width: 100%;
   padding: 9px 36px 9px 38px;
-  background: rgba(27, 35, 29, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary);
+  border: 1px solid rgba(36, 35, 33, 0.1);
   border-radius: var(--radius-md);
   font-size: 13.5px;
   color: var(--text-primary);
@@ -159,7 +159,7 @@
 .topic-search-input:focus {
   border-color: rgba(var(--accent-rgb), 0.5);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
-  background: rgba(26, 32, 42, 0.95);
+  background: var(--bg-card);
 }
 
 .clear-search-btn {
@@ -181,10 +181,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgba(27, 35, 29, 0.9);
+  background: var(--bg-secondary);
   padding: 4px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(36, 35, 33, 0.08);
 }
 
 .diff-toggle-btn {
@@ -212,8 +212,8 @@
 }
 
 .diff-toggle-btn:hover {
-  color: #c4cdc6;
-  background: rgba(255, 255, 255, 0.05);
+  color: #625C54;
+  background: rgba(36, 35, 33, 0.05);
 }
 
 .diff-toggle-btn:active {
@@ -223,8 +223,8 @@
 .diff-toggle-btn.active {
   color: var(--text-primary);
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(36, 35, 33, 0.08);
+  border-color: rgba(36, 35, 33, 0.12);
   box-shadow: none;
 }
 
@@ -237,7 +237,7 @@
 
 /* ── Problem Table Container (scoped to .topic-detail) ───────────────────── */
 .topic-detail .problem-table {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(36, 35, 33, 0.08);
   border-radius: var(--radius-md);
   overflow: hidden;
   margin-top: 14px;
@@ -258,8 +258,8 @@
   align-items: center;
   gap: 12px;
   padding: 14px 20px;
-  background: rgba(27, 35, 29, 0.95);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid rgba(36, 35, 33, 0.08);
   font-size: 11.5px;
   font-weight: 800;
   color: var(--text-secondary);
@@ -274,7 +274,7 @@
   align-items: center;
   gap: 12px;
   padding: 13.5px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(36, 35, 33, 0.05);
   font-size: 14px;
   transition: all 0.18s ease;
 }
@@ -284,7 +284,7 @@
 }
 
 .topic-detail .problem-row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(36, 35, 33, 0.035);
 }
 
 /* Column 1: Status Checkbox */
@@ -314,7 +314,7 @@
 }
 
 .topic-detail .problem-row:hover .problem-title {
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 /* Column 3: LeetCode Clean Icon */
@@ -328,7 +328,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffa116;
+  color: #8A5700;
   background: none;
   border: none;
   padding: 4px;
@@ -343,7 +343,7 @@
 }
 
 .topic-detail .no-link {
-  color: #58675b;
+  color: #555047;
   font-size: 13px;
 }
 
@@ -364,7 +364,7 @@
 .topic-detail .problem-table-skeleton {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(36, 35, 33, 0.1);
   border-radius: var(--radius-md);
   overflow: hidden;
   margin-top: 14px;
@@ -375,7 +375,7 @@
   align-items: center;
   gap: 16px;
   padding: 14px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(36, 35, 33, 0.05);
 }
 
 .topic-detail .problem-row-skeleton:last-child {
@@ -449,7 +449,7 @@
 
   .topic-detail .problem-row {
     background: var(--bg-secondary);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(36, 35, 33, 0.08);
     border-radius: var(--radius-md);
     box-shadow: none;
     display: grid;
@@ -465,7 +465,7 @@
   }
 
   .topic-detail .problem-row:last-child {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(36, 35, 33, 0.08);
   }
 
   .topic-detail .problem-row:active {
@@ -535,7 +535,7 @@
 
   .topic-detail .problem-row-skeleton {
     background: var(--bg-secondary);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(36, 35, 33, 0.08);
     border-radius: var(--radius-md);
     padding: 14px 16px;
     display: flex;
@@ -544,7 +544,7 @@
   }
 
   .topic-detail .problem-row-skeleton:last-child {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(36, 35, 33, 0.08);
   }
 }
 

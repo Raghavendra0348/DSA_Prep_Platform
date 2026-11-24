@@ -48,13 +48,13 @@
 .error-boundary-details summary {
   font-size: 12px;
   font-weight: 600;
-  color: var(--hard, #ef4743);
+  color: var(--hard, #A52732);
   margin-bottom: 8px;
 }
 
 .error-boundary-details pre {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-all;
