@@ -12,7 +12,7 @@ module.exports = (err, req, res, next) => {
       success: false,
       error:   'Validation failed',
       code:    'VALIDATION_ERROR',
-      issues:  err.errors.map(e => ({ field: e.path.join('.'), message: e.message })),
+      issues:  (err.issues || err.errors || []).map(e => ({ field: e.path.join('.'), message: e.message })),
     });
   }
 

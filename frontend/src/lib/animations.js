@@ -174,23 +174,6 @@ export const modalPanel = {
   },
 };
 
-// ── Toast notification ─────────────────────────────────────────────────────
-export const toastVariant = {
-  hidden: { opacity: 0, x: 60, scale: 0.92 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: EASE_SPRING_SOFT,
-  },
-  exit: {
-    opacity: 0,
-    x: 60,
-    scale: 0.9,
-    transition: { duration: 0.22, ease: 'easeIn' },
-  },
-};
-
 // ── Page Wrapper (route-level transition) ──────────────────────────────────
 export const pageTransition = {
   hidden: { opacity: 0, y: 16 },

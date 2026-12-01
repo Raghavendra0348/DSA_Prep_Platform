@@ -353,7 +353,7 @@ All endpoints are prefixed with `/api`. Protected endpoints require `Authorizati
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Create account (email, name, password) |
+| `POST` | `/api/auth/register` | Create account and sign in (email, name, password) |
 | `POST` | `/api/auth/login` | Authenticate & receive tokens |
 | `POST` | `/api/auth/refresh` | Exchange refresh token for new access token |
 | `POST` | `/api/auth/logout` | Revoke refresh token (server-side) |
@@ -509,3 +509,5 @@ This project is licensed under the **ISC License**.
 [Report a Bug](../../issues) · [Request a Feature](../../issues) · [Contribute](../../pulls)
 
 </div>
+
+Email signup creates the account and signs in immediately. No OTP, verification link, or email provider is required.

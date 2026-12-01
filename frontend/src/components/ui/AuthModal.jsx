@@ -1,21 +1,17 @@
-import { useState, useEffect, useId, useCallback } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  X, Mail, Lock, User, AlertCircle, ArrowRight, Eye, EyeOff,
-  ShieldCheck, RefreshCw, ArrowLeft, CheckCircle2
+  X, Mail, Lock, User, AlertCircle, ArrowRight, Eye, EyeOff
 } from 'lucide-react';
 import {
   login as apiLogin,
-  sendOtp as apiSendOtp,
-  resendOtp as apiResendOtp,
-  verifyAndRegister as apiVerifyAndRegister,
+  register as apiRegister,
   googleLoginWithAccessToken as apiGoogleLogin
 } from '../../api/auth';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../hooks/useToast';
 import GoogleSignInButton from './GoogleSignInButton';
-import OtpInput from './OtpInput';
 import Spinner from './Spinner';
 import '../../pages/Auth.css';
 import './AuthModal.css';
@@ -48,7 +44,7 @@ const itemVariants = {
 };
 
 /**
- * Modern Authentication Modal Component supporting Google OAuth and Email Verification OTP
+ * Modern Authentication Modal Component supporting Google OAuth and Email/Password
  */
 export default function AuthModal({
   isOpen,
@@ -74,17 +70,13 @@ function AuthModalDialog({ onClose, initialMode, onSuccess }) {
   const { login } = useAuth();
   const { toast } = useToast();
 
-  // Mode: 'login' | 'register' | 'otp'
+  // Mode: 'login' | 'register'
   const [mode, setMode] = useState(initialMode);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
-  const [otp, setOtp] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  // Timers
-  const [resendCooldown, setResendCooldown] = useState(45);
-  const [expirySeconds, setExpirySeconds] = useState(600);
   const titleId = useId();
 
   useEffect(() => {
@@ -94,24 +86,6 @@ function AuthModalDialog({ onClose, initialMode, onSuccess }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
-
-  // Resend cooldown ticker
-  useEffect(() => {
-    if (mode !== 'otp' || resendCooldown <= 0) return;
-    const timer = setInterval(() => {
-      setResendCooldown(prev => Math.max(0, prev - 1));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [mode, resendCooldown]);
-
-  // Expiry countdown ticker
-  useEffect(() => {
-    if (mode !== 'otp' || expirySeconds <= 0) return;
-    const timer = setInterval(() => {
-      setExpirySeconds(prev => Math.max(0, prev - 1));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [mode, expirySeconds]);
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -160,21 +134,13 @@ function AuthModalDialog({ onClose, initialMode, onSuccess }) {
     setError('');
 
     try {
-      if (mode === 'login') {
-        const data = await apiLogin({ email: form.email.trim(), password: form.password });
-        login(data);
-        toast.success(`Welcome back, ${data.user?.name || 'User'}!`);
-        onSuccess?.(data.user);
-        onClose?.();
-      } else {
-        // Register mode -> Send OTP and transition to 'otp'
-        await apiSendOtp(form.email.trim());
-        setMode('otp');
-        setOtp('');
-        setResendCooldown(45);
-        setExpirySeconds(600);
-        toast.success(`Verification code sent to ${form.email}`);
-      }
+      const data = mode === 'login'
+        ? await apiLogin({ email: form.email.trim(), password: form.password })
+        : await apiRegister({ ...form, email: form.email.trim(), name: form.name.trim() });
+      login(data);
+      toast.success(`Welcome${mode === 'login' ? ' back' : ''}, ${data.user?.name || 'User'}!`);
+      onSuccess?.(data.user);
+      onClose?.();
     } catch (err) {
       let msg = 'Authentication failed. Please try again.';
       if (err.code === 'INVALID_CREDENTIALS') msg = 'Invalid email or password';
@@ -186,65 +152,6 @@ function AuthModalDialog({ onClose, initialMode, onSuccess }) {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleResendOtp = async () => {
-    if (resendCooldown > 0 || loading) return;
-    setLoading(true);
-    setError('');
-
-    try {
-      await apiResendOtp(form.email.trim());
-      setResendCooldown(45);
-      setExpirySeconds(600);
-      setOtp('');
-      toast.success('A fresh verification code has been sent.');
-    } catch (err) {
-      const msg = err.message || 'Failed to resend code';
-      setError(msg);
-      toast.error(msg);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = useCallback(async (codeToVerify) => {
-    const code = (codeToVerify || otp).trim();
-    if (code.length !== 6) {
-      setError('Please enter the 6-digit code');
-      return;
-    }
-
-    setLoading(true);
-    setError('');
-
-    try {
-      const data = await apiVerifyAndRegister({
-        email: form.email.trim(),
-        name: form.name.trim(),
-        password: form.password,
-        code,
-      });
-
-      login(data);
-      toast.success(`Account created! Welcome, ${data.user?.name || 'Explorer'}!`);
-      onSuccess?.(data.user);
-      onClose?.();
-    } catch (err) {
-      let msg = 'Verification failed. Please check your code.';
-      if (err.code === 'INVALID_OTP') msg = 'Invalid or expired verification code';
-      else if (err.message) msg = err.message;
-      setError(msg);
-      toast.error(msg);
-    } finally {
-      setLoading(false);
-    }
-  }, [otp, form, login, onSuccess, onClose, toast]);
-
-  const formatTime = (secs) => {
-    const m = Math.floor(secs / 60);
-    const s = secs % 60;
-    return `${m}:${s < 10 ? '0' : ''}${s}`;
   };
 
   return (
@@ -277,89 +184,6 @@ function AuthModalDialog({ onClose, initialMode, onSuccess }) {
           <X size={18} />
         </button>
 
-        {mode === 'otp' ? (
-          <div>
-            <div className="auth-otp-icon-glow">
-              <ShieldCheck size={26} />
-            </div>
-
-            <div className="auth-modal-header" style={{ marginBottom: 12 }}>
-              <h2 id={titleId}>Verify your email</h2>
-              <p>We sent a 6-digit verification code to</p>
-              <div className="auth-otp-target">
-                <strong>{form.email}</strong>
-                <button
-                  type="button"
-                  className="auth-otp-change-btn"
-                  onClick={() => { setMode('register'); setError(''); }}
-                >
-                  Change
-                </button>
-              </div>
-            </div>
-
-            {error && (
-              <div className="auth-error" role="alert">
-                <AlertCircle size={16} />
-                <span>{error}</span>
-              </div>
-            )}
-
-            <form onSubmit={(e) => { e.preventDefault(); handleVerifyOtp(); }}>
-              <OtpInput
-                value={otp}
-                onChange={(val) => { setOtp(val); setError(''); }}
-                onComplete={(val) => handleVerifyOtp(val)}
-                disabled={loading || expirySeconds <= 0}
-                length={6}
-                autoFocus
-              />
-
-              <div className="auth-otp-timers">
-                <span className={`auth-otp-expiry ${expirySeconds <= 60 ? 'auth-timer-warning' : ''}`}>
-                  {expirySeconds > 0 ? `⏱️ Expires in ${formatTime(expirySeconds)}` : '⚠️ Code Expired'}
-                </span>
-                <div className="auth-otp-resend">
-                  {resendCooldown > 0 ? (
-                    <span>Resend in {resendCooldown}s</span>
-                  ) : (
-                    <button
-                      type="button"
-                      className="auth-resend-link"
-                      onClick={handleResendOtp}
-                      disabled={loading}
-                    >
-                      <RefreshCw size={12} /> Resend
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="auth-submit-btn"
-                disabled={loading || otp.length !== 6 || expirySeconds <= 0}
-              >
-                {loading ? <Spinner size={16} /> : (
-                  <>
-                    <CheckCircle2 size={16} />
-                    <span>Verify & Create Account</span>
-                  </>
-                )}
-              </button>
-
-              <div className="auth-otp-back-wrap">
-                <button
-                  type="button"
-                  className="auth-otp-back-btn"
-                  onClick={() => { setMode('register'); setError(''); }}
-                >
-                  <ArrowLeft size={14} /> Back to details
-                </button>
-              </div>
-            </form>
-          </div>
-        ) : (
           <div>
             <motion.div variants={itemVariants} className="auth-modal-header">
               <h2 id={titleId}>{mode === 'login' ? 'Welcome back' : 'Create an account'}</h2>
@@ -466,7 +290,7 @@ function AuthModalDialog({ onClose, initialMode, onSuccess }) {
                     <Spinner size={16} />
                   ) : (
                     <>
-                      <span>{mode === 'login' ? 'Sign In with Email' : 'Continue'}</span>
+                      <span>{mode === 'login' ? 'Sign In with Email' : 'Create account'}</span>
                       <ArrowRight size={16} />
                     </>
                   )}
@@ -508,7 +332,6 @@ function AuthModalDialog({ onClose, initialMode, onSuccess }) {
               <a href="/privacy">Privacy Policy</a>.
             </motion.p>
           </div>
-        )}
       </motion.div>
     </div>
   );
