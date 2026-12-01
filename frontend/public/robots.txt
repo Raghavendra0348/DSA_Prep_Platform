@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /bookmarks
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /search
+
+Sitemap: https://www.dsaprep.codes/sitemap.xml
+Sitemap: https://dsa-preparation-platform.vercel.app/sitemap-old.xml
